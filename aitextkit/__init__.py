@@ -41,6 +41,7 @@ from .errors import (
     TextTooLargeError,
     UnsupportedFormatError,
 )
+from .glossary import GlossaryEntry, GlossaryHit, explain_words, sudanese_glossary
 from .guidance import Guidance
 from .loader import LoadedText, LoadLimits, TextTable, decode_bytes, load_table, load_text
 from .normalize import MATCHING, NormalizedText, NormalizeOptions, normalize_text
@@ -56,6 +57,8 @@ __all__ = [
     "ApprovalRequiredError",
     "EncodingDetectionError",
     "EntityReport",
+    "GlossaryEntry",
+    "GlossaryHit",
     "Guidance",
     "InvalidParameterError",
     "LoadLimits",
@@ -75,6 +78,7 @@ __all__ = [
     "check_texts",
     "decode_bytes",
     "detect_entities",
+    "explain_words",
     "index_texts",
     "load_table",
     "load_text",
@@ -82,6 +86,7 @@ __all__ = [
     "normalize_text",
     "profile_text",
     "read_records",
+    "sudanese_glossary",
     "tokenize",
     "words",
 ]

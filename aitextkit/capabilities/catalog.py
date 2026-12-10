@@ -39,6 +39,7 @@ from ..dataset import (
 )
 from ..entities import ENTITY_KINDS, detect_entities, mask_entities
 from ..errors import ERROR_CODES
+from ..glossary import explain_words
 from ..loader import LoadLimits, load_table, load_text
 from ..normalize import normalize_text
 from ..profile import PROFILE_SCHEMA_ID, PROFILE_SCHEMA_VERSION, profile_text
@@ -178,6 +179,19 @@ def _declarations() -> list[_Decl]:
                 "lists), not models; a dialect hint is never a reliable label",
             ),
             example={"text": _SAMPLE},
+        ),
+        _Decl(
+            "text.glossary.explain",
+            explain_words,
+            "tuple[GlossaryHit, ...]",
+            errors=("input.invalid_parameter",),
+            privacy=(_STRING_ONLY,),
+            preconditions=(
+                "a glossary lookup of Sudanese Arabic words and phrases with their meaning in "
+                "Modern Standard Arabic; it explains words, it does not translate sentences, "
+                "and words with several meanings are returned with all of them",
+            ),
+            example={"text": "يا زول الحاصل شنو؟"},
         ),
         _Decl(
             "text.entities",

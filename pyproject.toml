@@ -24,7 +24,7 @@ interop = ["pandas>=2.2", "scikit-learn>=1.5"]
 include = ["aitextkit*"]
 
 [tool.setuptools.package-data]
-aitextkit = ["py.typed"]
+aitextkit = ["py.typed", "data/*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
