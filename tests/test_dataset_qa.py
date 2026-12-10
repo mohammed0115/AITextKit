@@ -103,7 +103,7 @@ def test_short_empty_pii_controls_dialect(tmp_path: Path) -> None:
         {"text": "نعم"},
         {"text": "   "},
         {"text": "راسلني على someone@example.org أو اتصل 0912345678 مساء"},
-        {"text": "انتبه‮ لهذا النص المخفي في الرسالة"},
+        {"text": "انتبه\u202e لهذا النص المخفي في الرسالة"},
         {"text": "يا زول شنو الحاصل معاك هسي في البيت"},
     ]
     _, qa = _qa(tmp_path, rows)

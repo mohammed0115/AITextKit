@@ -68,6 +68,23 @@ def test_no_vendor_or_assistant_names_in_tracked_files() -> None:
     assert files, "git ls-files returned nothing: run the tests from a git checkout"
 
 
+_INVISIBLE = re.compile("[\u200b-\u200f\u202a-\u202e\u2066-\u2069\u061c\u2060\ufeff\u00ad]")
+
+
+def test_no_literal_invisible_characters_in_tracked_files() -> None:
+    """Bidi controls and zero-width characters appear only as escapes (\\uXXXX)."""
+    files = subprocess.run(
+        ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+    ).stdout.split()
+    hits = [
+        rel
+        for rel in files
+        if (ROOT / rel).suffix in (".py", ".md", ".json", ".yml", ".toml")
+        and _INVISIBLE.search((ROOT / rel).read_text(encoding="utf-8"))
+    ]
+    assert hits == []
+
+
 def test_import_is_light() -> None:
     code = (
         "import sys, aitextkit; print(sorted(m for m in ('pandas','sklearn') if m in sys.modules))"

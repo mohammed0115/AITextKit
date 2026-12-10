@@ -91,7 +91,7 @@ def test_flags() -> None:
 
 
 def test_controls_and_pii_counted_never_shown() -> None:
-    text = "ادفع‮ للحساب someone@example.org أو 0912345678"
+    text = "ادفع\u202e للحساب someone@example.org أو 0912345678"
     p = profile_text(text)
     assert p.bidi_controls == 1
     assert p.entities.pii == 2

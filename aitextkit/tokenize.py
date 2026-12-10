@@ -19,10 +19,10 @@ import re
 
 __all__ = ["TOKEN_PATTERN", "token_kinds", "tokenize", "words"]
 
-_MARKS = "ؐ-ًؚ-ٰٟۖ-ۜ۟-۪ۤۧۨ-ۭـ"
+_MARKS = "\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06dc\u06df-\u06e4\u06e7\u06e8\u06ea-\u06ed\u0640"
 _LETTER = r"[^\W\d_]"
-_WORD = f"{_LETTER}(?:{_LETTER}|[{_MARKS}]|‌(?={_LETTER}))*"
-_NUMBER = r"\d+(?:[.,٫٬]\d+)*"
+_WORD = f"{_LETTER}(?:{_LETTER}|[{_MARKS}]|\u200c(?={_LETTER}))*"
+_NUMBER = r"\d+(?:[.,\u066b\u066c]\d+)*"
 #: The compiled token pattern (word | number | any other non-space character).
 TOKEN_PATTERN = re.compile(f"(?P<word>{_WORD})|(?P<number>{_NUMBER})|(?P<symbol>[^\\s])")
 _WORD_ONLY = re.compile(_WORD)

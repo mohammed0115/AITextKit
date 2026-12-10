@@ -75,7 +75,7 @@ def test_class_folders_with_legacy_file(tmp_path: Path) -> None:
         {
             "weather/a.txt": "السماء صافية".encode(),
             "weather/b.txt": "المطر غزير".encode("cp1256"),
-            "cooking/c.txt": "﻿الخبز طازج".encode(),
+            "cooking/c.txt": "\ufeffالخبز طازج".encode(),
             "cooking/notes.md": b"ignored",
             ".hidden/d.txt": b"hidden",
             "loose.txt": "بلا تصنيف".encode(),

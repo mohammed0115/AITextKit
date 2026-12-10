@@ -59,7 +59,7 @@ def test_defaults_are_not_lossy() -> None:
 
 
 def test_controls_removed_and_reported_by_name() -> None:
-    text = "مرحبا‮​عالم⁦x⁩\u0007"
+    text = "مرحبا\u202e\u200bعالم\u2066x\u2069\u0007"
     out = normalize_text(text)
     assert out.text == "مرحباعالمx"
     assert out.controls == {
@@ -92,7 +92,7 @@ def test_matching_joins_spelling_variants() -> None:
     variants = [
         "ذهبَ الطالبُ إلى المدرسةِ صباحاً",
         "ذهب الطالب الى المدرسه صباحا",
-        "ذهـــب  الطالب إلى المدرسة صباحاً‏",
+        "ذهـــب  الطالب إلى المدرسة صباحاً\u200f",
     ]
     assert len({match_key(v) for v in variants}) == 1
     assert match_key("Hello ٣") == "hello 3"
