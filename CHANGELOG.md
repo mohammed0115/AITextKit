@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased (branch `kits/t3-names-phones`)
+
+- Person names (`aitextkit.names`): `normalize_name` (versioned rules, `NAME_RULES_VERSION`
+  "1"), `name_parts`, `name_key`, `name_similarity` (Jaro-Winkler per part in nasab order)
+  and `find_name_duplicates` (candidate groups with ids, scores and part verdicts; names
+  only on request; always for human review).
+- Phones (`aitextkit.phones`): `normalize_phone` with the rule table `PHONE_RULES` (Sudan,
+  Saudi Arabia, Egypt mobile numbers), E.164 and national forms, stable reason codes with
+  wording; `detect_entities` shares its digit map and separators.
+- Capabilities `text.names.normalize`, `.parts`, `.key`, `.similarity`, `.duplicates` and
+  `text.phone.normalize` (none gated).
+- Wording for `phone.*` and `names.*`; decisions T-023..T-027; limitations L13, L14.
+
 ## 0.1.0a1 (v0, unreleased)
 
 First version, branch `kits/t1-v0`.

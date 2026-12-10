@@ -1,4 +1,4 @@
-# AITextKit user guide (v0, 0.1.0a1)
+# AITextKit user guide (v0, 0.1.0a1 + names and phones)
 
 Every example below uses synthetic text. Every result object is a frozen dataclass with
 `to_dict()` (JSON-safe) and, for whole results, `guidance()` returning
@@ -84,6 +84,33 @@ mask_entities("...").text  # e-mail, phone, URL, mention -> [EMAIL] [PHONE] [URL
 Phones: optional `+`, 9-15 digits with spaces, dots, dashes or parentheses; Arabic-Indic and
 Persian digits count; date-like numbers are not phones.
 
+### 3.1 Mobile phone numbers (`aitextkit.phones`)
+
+```python
+from aitextkit import normalize_phone, PHONE_RULES
+
+r = normalize_phone("٠٩١٢ ٣٤٥ ٦٧٨")  # country="SD" by default
+r.valid, r.e164, r.national, r.reason  # True, '+249912345678', '0912345678', 'phone.ok'
+normalize_phone("0501234567", country="SA").e164  # '+966501234567'
+normalize_phone("+20 10 1234 5678").country  # 'EG' (the calling code decides)
+normalize_phone("0183123456").reason  # 'phone.not_mobile' (a landline)
+normalize_phone("0183123456").message  # plain wording of the reason, never the number
+```
+
+- Accepted: Arabic-Indic and Persian digits, spaces, dashes, dots, brackets, a `+` or
+  `00` prefix, a stray `0` after the country code (`+249 (0) 912 ...`), the country code
+  without `+`, a number without its leading `0`.
+- Rules (`PHONE_RULES`, data with source and check date): Sudan `+249`, 9 digits after
+  the `0`, starting 90, 91, 92, 93, 96, 99, 10, 11 or 12; Saudi Arabia `+966`, `05` + 8
+  digits; Egypt `+20`, `01` + 0/1/2/5 + 8 digits.
+- Reasons: `phone.ok`, `phone.empty`, `phone.too_long`, `phone.bad_characters`,
+  `phone.unsupported_country`, `phone.unknown_country_code`, `phone.wrong_length`,
+  `phone.not_mobile`; each has wording (`message`, `next_step`) for a form or a report.
+- Mobile numbers only; well-formed is not "in service" (limitations L14).
+
+`detect_entities` finds phone *candidates* in free text with the same digit map and
+separators; check each candidate with `normalize_phone`.
+
 ## 4. Tokenizer (`aitextkit.tokenize`)
 
 `tokenize(text)` gives words (letters of any script, Arabic marks and tatweel kept inside
@@ -109,6 +136,69 @@ p.to_dict()  # schema aitextkit.text_profile 1.0.0
   `egyptian`, `levantine`); `reliable` is always `false` and a caveat is always attached.
 - flags: `empty`, `whitespace_only`, runs of 4+ repeated characters, all-caps Latin.
 - `controls` (invisible characters by name) and entity counts.
+
+## 5.1 Person names (`aitextkit.names`)
+
+Arabic person names written by different people rarely match character for character:
+أحمد / احمد, فاطمة / فاطمه, عبد الله / عبدالله, أبو بكر / ابوبكر, a 3-part name next to a
+4-part one. These functions compare names; they never transliterate and never correct.
+
+```python
+from aitextkit import normalize_name, name_parts, name_key, name_similarity
+
+normalize_name("مُحَمَّد أحمد عبد الله")  # 'محمد احمد عبدالله'
+normalize_name("محمد بن علي", drop_particles=True)  # 'محمد علي'
+name_parts("فاطمة بنت عمر حسن")  # ('فاطمه', 'عمر', 'حسن')
+name_key("محمد أحمد عبد الله الحسن", parts=2)  # 'محمد احمد'  (a blocking key)
+name_similarity("فاطمة عمر حسن", "فاطمه عمر حسن عثمان")  # 0.97  (one part missing)
+name_similarity("محمد أحمد علي", "محمد علي أحمد")  # 0.4167 (father and grandfather swapped)
+name_similarity("محمد أحمد علي", "أحمد أحمد علي")  # 0.5833 (brothers)
+```
+
+Normalisation rules (version `NAME_RULES_VERSION` = "1"; rebuild stored keys when it
+changes):
+
+| Rule | Example |
+|---|---|
+| NFKC, invisible characters, diacritics, tatweel removed | مُحَمَّـد -> محمد |
+| alef forms أ إ آ ٱ -> ا | إبراهيم -> ابراهيم |
+| hamza seats ؤ -> و, ئ -> ي (the hamza on the line ء is kept) | فائزة -> فايزه; علاء stays |
+| ة -> ه, ى -> ي, Persian ک ی -> ك ي | مصطفى -> مصطفي |
+| Arabic-Indic digits -> ASCII; Latin case-folded; punctuation -> space | |
+| عبد + next word joined | عبد الرحمن -> عبدالرحمن |
+| ابو / ابا / ابي + next word -> ابو... | أبا بكر -> ابوبكر |
+| الله, الدين, الرحمن, الرسول, النبي joined to the word before | نور الدين -> نورالدين |
+| ابن -> بن; `drop_particles` removes بن / بنت (not as the first word) | |
+
+`name_similarity` aligns the parts in order (given name, father, grandfather, ...), scores
+each pair with Jaro-Winkler, counts a pair under 0.88 as different, weights the given name
+most (1.0, 0.8, 0.6, 0.5, then 0.4), takes 0.03 off per missing part and caps names of one
+or two parts at 0.6 and 0.9.
+
+### Duplicate candidates
+
+```python
+from aitextkit import find_name_duplicates
+
+rows = [
+    {"id": "s1", "first": "محمد", "father": "أحمد", "grand": "عبد الله", "class": "3A"},
+    {"id": "s2", "first": "مُحمد", "father": "احمد", "grand": "عبدالله", "class": "3A"},
+    {"id": "s3", "first": "أحمد", "father": "أحمد", "grand": "عبد الله", "class": "3A"},
+]
+r = find_name_duplicates(rows, key_fields=("first", "father", "grand"), block_by=("class",))
+r.groups[0].ids  # ('s1', 's2'); s3 (a brother) is not grouped
+r.groups[0].pairs[0].parts  # ('exact', 'exact', 'exact'); score 1.0
+r.guidance().next_steps[0]  # a person reviews every group; never merge automatically
+```
+
+- Records are plain dicts; `id_field` (default `"id"`, else the position) names them;
+  `key_fields` are joined in order into the full name; `block_by` fields must be equal
+  for two records to be compared (class, gender, year).
+- Results hold ids, scores and per-part verdicts (`exact`, `similar`, `different`,
+  `missing`); the normalised names only with `include_names=True`.
+- `max_pairs` (5 000 000) bounds the work (`ResourceLimitError`).
+- **Never merge records on this score** (limitations L13): brothers and cousins share
+  most of their names.
 
 ## 6. Datasets (`aitextkit.dataset`)
 

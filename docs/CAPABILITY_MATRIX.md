@@ -28,6 +28,7 @@ datasets with human expectations. Nothing is *verified (real)* yet (limitations 
 | t20 | One wording table; every emitted code has wording, every wording is used | `aitextkit.guidance` | implemented | test_schemas_guidance | source scan | T-020 |
 | t21 | Capability registry, gates, calls with `$step`, tool export in three shapes | `aitextkit.capabilities` | implemented | test_capabilities: 10 | coverage of every public function; schema of every record; gate rule | T-021 |
 | t22 | Package hygiene: numpy-only runtime, no other kit imported, no vendor names | — | implemented | test_package_hygiene: 5 | AST import scan; tracked-file scan | T-001, T-002 |
-
-Not in v0: semantic understanding, embeddings, transformer models, sentiment, named
-entities, translation, OCR (limitations L3).
+| t23 | Arabic person-name normalisation (alef, hamza seats, ة, ى, diacritics, tatweel, compounds عبد/ابو/الله/الدين, particles, digits), parts and blocking key | `normalize_name`, `name_parts`, `name_key` | verified (synthetic) | test_names | hand-written spelling pairs; idempotence on 4 000 random strings | L13; T-023 |
+| t24 | Name similarity in nasab order (Jaro-Winkler per part, floor, weights, missing parts) | `name_similarity` | verified (synthetic) | test_names | textbook Jaro-Winkler values; variants = 1.0, 3 vs 4 parts >= 0.95, swapped parts < 0.6; symmetry | L13; T-024 |
+| t25 | Duplicate-name candidates by blocks, ids and part verdicts only | `find_name_duplicates` | verified (synthetic) | test_names | hand-built class lists with expected groups; JSON scanned for names | L13; T-025 |
+| t26 | Mobile phone validation and E.164 normalisation (SD, SA, EG), Arabic-Indic digits, reason codes | `normalize_phone`, `PHONE_RULES` | verified (synthetic) | test_phones | numbers built by hand from the rule table | L14; T-026, T-027 |

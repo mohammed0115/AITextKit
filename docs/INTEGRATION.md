@@ -76,6 +76,10 @@ caps.describe_capabilities()  # full records, schema aitextkit.capability_list/1
 | `text.entities` | no | `EntityReport` (counts, offsets) |
 | `text.mask` | no | `MaskedText` |
 | `text.tokenize` | no | `list[str]` |
+| `text.names.normalize` / `.parts` / `.key` | no | `str` / `tuple[str, ...]` / `str` |
+| `text.names.similarity` | no | `float` |
+| `text.names.duplicates` | no (records given in the call) | `NameDuplicates` (ids, scores, part verdicts) |
+| `text.phone.normalize` | no | `PhoneResult` |
 | `text.dataset.index` | yes: reads every row or file | `TextIndex` |
 | `text.dataset.check` | no (works on the in-memory index) | `TextQA` |
 | `text.dataset.records.build` | no | `TextRecords` |
@@ -100,6 +104,48 @@ A typical agent plan for "understand this text dataset":
 4. hand the records folder to a tabular engine, which reads it by roles.
 
 For one text from a conversation, `text.profile` and `text.normalize` need no approval.
+
+## Names and phones as plain callables (for a data core or an agent)
+
+A generic duplicate or validation engine in another kit must not import AITextKit, and
+AITextKit must not import it. The contract is therefore *functions of plain values*,
+passed by the agent (or application) that joins the kits:
+
+| Callable | Signature | Contract |
+|---|---|---|
+| `aitextkit.normalize_name` | `(str) -> str` | deterministic, idempotent, rules versioned by `aitextkit.NAME_RULES_VERSION`; raises `InvalidParameterError` (a `ValueError`) on a non-string or a name over 512 characters |
+| `aitextkit.name_key` | `(str) -> str` | first 3 normalised parts: a blocking key |
+| `aitextkit.name_similarity` | `(str, str) -> float` | symmetric, in [0, 1], deterministic; 1.0 for equal normalised names of 3+ parts |
+| `aitextkit.normalize_phone` | `(str, *, country=...) -> PhoneResult` | `.valid`, `.e164`, `.national`, `.country`, `.reason` (stable code) |
+
+The host engine owns the records, the blocking, the threshold and the review workflow;
+it calls these functions on cell values. For example, an agent wiring the two kits:
+
+```python
+import functools
+
+import aitextkit
+
+engine.find_duplicates(  # the host's own engine, whatever its name
+    table,
+    columns=["first", "father", "grand"],
+    normalizer=aitextkit.normalize_name,
+    similarity=aitextkit.name_similarity,
+    threshold=0.9,
+    rules_version=aitextkit.NAME_RULES_VERSION,  # store it next to any saved key
+)
+phone_check = functools.partial(aitextkit.normalize_phone, country="SD")
+```
+
+Rules for hosts:
+
+- Store `NAME_RULES_VERSION` with any stored normalised name or key; recompute when it
+  changes.
+- Report ids and scores; show names only to a person entitled to see them.
+- Never merge or delete on a name score: show candidate groups to a person (limitations
+  L13). Use other fields (birth date, guardian, phone) as additional evidence.
+- Hosts without a data core can call `aitextkit.find_name_duplicates(records, ...)`
+  directly: it does the blocking and grouping and returns ids only.
 
 ## Codes for translation
 

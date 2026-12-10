@@ -41,6 +41,10 @@ n.controls  # {'U+202E RIGHT-TO-LEFT OVERRIDE': 1}
 atk.mask_entities("اتصل على 0912345678 أو راسل orders@example.org").text
 # 'اتصل على [PHONE] أو راسل [EMAIL]'
 
+# phones and person names (records: ids and scores only; a person reviews every group)
+atk.normalize_phone("٠٩١٢ ٣٤٥ ٦٧٨").e164  # '+249912345678'
+atk.name_similarity("عبد الله أحمد علي", "عبدالله احمد علي")  # 1.0
+
 # a dataset: index -> check -> records (records.csv + schema.json with column roles)
 from aitextkit.dataset import index_texts, check_texts, build_records
 

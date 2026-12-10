@@ -62,3 +62,23 @@ array longer than `max_line_chars` on one line is refused: use JSON Lines.
 
 L12. **Hashed features collide.** Different n-grams share a column (signed hashing makes
 collisions cancel on average); feature columns cannot be mapped back to n-grams.
+
+L13. **Names are hard; duplicate candidates need a person.** Different children can share
+most of their names (brothers have the same father and grandfather; cousins are often named
+after one grandfather; twins can be حسن and حسين). A high score is never proof of one
+person: review every group with other fields (birth date, guardian, admission number)
+and **never merge or delete records automatically**. Also: one person written in very
+different ways is missed (a dropped father's name in the middle, a family name in place
+of the grandfather, nicknames, Latin and Arabic spellings of one name); distinct names
+that differ by a letter or two count as *similar* (عمر / عمرو, حسن / حسين); names with
+one or two parts are capped at 0.6 / 0.9; the prefix ال is not unified (الطيب / طيب);
+the compound list is short (T-023). Groups are connected components: a chain can join
+records that are not similar to each other. Pair counts grow with the square of a block:
+use `block_by` (class, gender, year) on large lists.
+
+L14. **Phone rules are a small table.** Mobile numbers of Sudan, Saudi Arabia and Egypt
+only; landlines, short codes and other countries are reported as such, not validated. A
+valid result means well-formed against the table as checked on 2026-12-10, not that the
+number exists or is in service; numbering plans change (the Sudan rule comes from the
+regulator's 2018 presentation). The prefix does not identify the operator (number
+portability). Two numbers in one field are refused, not split.
