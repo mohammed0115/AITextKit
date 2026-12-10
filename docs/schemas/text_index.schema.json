@@ -1,0 +1,389 @@
+{
+  "$id": "aitextkit.text_index/1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "caveats": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "by_label": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "by_split": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "split": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "split",
+              "count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "by_status": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "distinct_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ignored_files": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "problems": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "records": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "usable": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "records",
+        "usable",
+        "distinct_texts",
+        "problems",
+        "ignored_files",
+        "by_status",
+        "by_label",
+        "by_split"
+      ],
+      "type": "object"
+    },
+    "guidance": {
+      "additionalProperties": false,
+      "properties": {
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "caveats",
+        "next_steps"
+      ],
+      "type": "object"
+    },
+    "index_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "layout": {
+      "enum": [
+        "table",
+        "flat",
+        "class_folders",
+        "split_folders",
+        "split_class_folders"
+      ]
+    },
+    "next_steps": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "problems": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "enum": [
+              "row.wrong_width",
+              "row.not_object",
+              "row.bad_json",
+              "text.missing",
+              "text.empty",
+              "text.too_long",
+              "file.unreadable",
+              "file.too_large",
+              "walk.symlink_skipped",
+              "walk.max_files"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "producer": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "records": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "chars": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "group": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "legacy_encoding": {
+            "type": "boolean"
+          },
+          "order": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "split": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "empty",
+              "too_long",
+              "missing_text",
+              "unreadable",
+              "too_large"
+            ]
+          },
+          "text_id": {
+            "anyOf": [
+              {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "ref",
+          "order",
+          "text_id",
+          "label",
+          "split",
+          "group",
+          "status",
+          "chars",
+          "legacy_encoding"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema": {
+      "const": "aitextkit.text_index"
+    },
+    "schema_version": {
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "settings": {
+      "additionalProperties": false,
+      "properties": {
+        "group_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "label_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "split_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_column": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "text_column",
+        "label_column",
+        "split_column",
+        "group_column"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "encoding": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "format": {
+          "enum": [
+            "csv",
+            "tsv",
+            "jsonl",
+            "json",
+            "txt"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "table",
+            "folder"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "name",
+        "format",
+        "encoding",
+        "warnings"
+      ],
+      "type": "object"
+    },
+    "truncated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "producer",
+    "source",
+    "settings",
+    "layout",
+    "counts",
+    "truncated",
+    "index_fingerprint",
+    "records",
+    "problems",
+    "caveats",
+    "next_steps"
+  ],
+  "type": "object"
+}

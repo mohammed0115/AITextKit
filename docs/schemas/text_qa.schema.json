@@ -1,0 +1,700 @@
+{
+  "$id": "aitextkit.text_qa/1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "caveats": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "classes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arabic_share_mean": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "chars": {
+            "additionalProperties": false,
+            "properties": {
+              "max": {
+                "type": "number"
+              },
+              "mean": {
+                "type": "number"
+              },
+              "median": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "min",
+              "median",
+              "mean",
+              "max"
+            ],
+            "type": "object"
+          },
+          "dialect_texts": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "languages": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "main_language": {
+            "enum": [
+              "ar",
+              "en",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "pii_texts": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rows": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "texts": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "too_short": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "words": {
+            "additionalProperties": false,
+            "properties": {
+              "max": {
+                "type": "number"
+              },
+              "mean": {
+                "type": "number"
+              },
+              "median": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "min",
+              "median",
+              "mean",
+              "max"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "label",
+          "texts",
+          "rows",
+          "words",
+          "chars",
+          "languages",
+          "main_language",
+          "arabic_share_mean",
+          "too_short",
+          "pii_texts",
+          "dialect_texts"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "clusters": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cluster_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "normalised",
+              "near",
+              "both"
+            ]
+          },
+          "members": {
+            "items": {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            "minItems": 2,
+            "type": "array"
+          },
+          "texts": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cluster_id",
+          "texts",
+          "kind",
+          "members"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "guidance": {
+      "additionalProperties": false,
+      "properties": {
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "caveats",
+        "next_steps"
+      ],
+      "type": "object"
+    },
+    "index_fingerprint": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "index_truncated": {
+      "type": "boolean"
+    },
+    "label_conflicts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "cluster_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "labels": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "texts": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cluster_id",
+          "labels",
+          "texts"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "leaks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "group_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "rows": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "splits": {
+            "additionalProperties": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "texts": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "group_id",
+          "splits",
+          "texts",
+          "rows"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "limits_reached": {
+      "items": {
+        "enum": [
+          "max_texts",
+          "max_pair_checks",
+          "max_listed"
+        ]
+      },
+      "type": "array"
+    },
+    "next_steps": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "producer": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": "aitextkit.text_qa"
+    },
+    "schema_version": {
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "settings": {
+      "additionalProperties": false,
+      "properties": {
+        "bands": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "limits": {
+          "additionalProperties": false,
+          "properties": {
+            "max_listed": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_pair_checks": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "max_texts": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "max_texts",
+            "max_pair_checks",
+            "max_listed"
+          ],
+          "type": "object"
+        },
+        "min_words": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "near_duplicates": {
+          "type": "boolean"
+        },
+        "near_threshold": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "normalisation": {
+          "type": "object"
+        },
+        "num_perm": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shingle": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "near_threshold",
+        "near_duplicates",
+        "min_words",
+        "shingle",
+        "num_perm",
+        "bands",
+        "normalisation",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "texts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "arabic_share": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "bidi_controls": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "chars": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "cluster_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "cluster_size": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "controls": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "dialect": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "duplicate": {
+            "type": "boolean"
+          },
+          "emails": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "group_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label_conflict": {
+            "type": "boolean"
+          },
+          "language": {
+            "enum": [
+              "ar",
+              "en",
+              "mixed",
+              "unknown"
+            ]
+          },
+          "language_confidence": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "latin_share": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number"
+          },
+          "leak": {
+            "type": "boolean"
+          },
+          "n_refs": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "near_dup": {
+            "type": "boolean"
+          },
+          "phones": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "pii": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "split": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "not_checked"
+            ]
+          },
+          "text_id": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "tokens": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "too_short": {
+            "type": "boolean"
+          },
+          "urls": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "words": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "text_id",
+          "ref",
+          "n_refs",
+          "label",
+          "split",
+          "status",
+          "chars",
+          "words",
+          "tokens",
+          "language",
+          "language_confidence",
+          "arabic_share",
+          "latin_share",
+          "too_short",
+          "cluster_id",
+          "group_id",
+          "cluster_size",
+          "duplicate",
+          "near_dup",
+          "leak",
+          "label_conflict",
+          "emails",
+          "phones",
+          "urls",
+          "pii",
+          "controls",
+          "bidi_controls",
+          "dialect"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "totals": {
+      "additionalProperties": false,
+      "properties": {
+        "bidi_controls": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "checked": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "conflict_clusters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "control_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dialect_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "dialects": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "distinct_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "emails": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "empty_rows": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "groups": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "languages": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "leak_groups": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "near_clusters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "near_links": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "near_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "normalised_clusters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "normalised_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "not_checked": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pair_checks": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "phones": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "pii_texts": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rows": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "too_short": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "urls": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "usable_rows": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rows",
+        "usable_rows",
+        "distinct_texts",
+        "checked",
+        "not_checked",
+        "empty_rows",
+        "too_short",
+        "normalised_clusters",
+        "normalised_texts",
+        "near_clusters",
+        "near_texts",
+        "near_links",
+        "pair_checks",
+        "leak_groups",
+        "conflict_clusters",
+        "groups",
+        "pii_texts",
+        "emails",
+        "phones",
+        "urls",
+        "control_texts",
+        "bidi_controls",
+        "dialect_texts",
+        "languages",
+        "dialects"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "producer",
+    "index_fingerprint",
+    "settings",
+    "totals",
+    "limits_reached",
+    "index_truncated",
+    "classes",
+    "leaks",
+    "label_conflicts",
+    "clusters",
+    "texts",
+    "caveats",
+    "next_steps"
+  ],
+  "type": "object"
+}

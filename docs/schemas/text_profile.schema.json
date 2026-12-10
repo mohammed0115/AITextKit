@@ -1,0 +1,287 @@
+{
+  "$id": "aitextkit.text_profile/1.0.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "controls": {
+      "additionalProperties": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "counts": {
+      "additionalProperties": false,
+      "properties": {
+        "arabic_letters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "arabic_share": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "chars": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "diacritics": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "digits": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "latin_letters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "latin_share": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "letters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other_letters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "other_share": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "persian_urdu_letters": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "punctuation": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tatweel": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "upper": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "whitespace": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "chars",
+        "letters",
+        "arabic_letters",
+        "latin_letters",
+        "other_letters",
+        "digits",
+        "punctuation",
+        "whitespace",
+        "diacritics",
+        "tatweel",
+        "upper",
+        "persian_urdu_letters",
+        "arabic_share",
+        "latin_share",
+        "other_share"
+      ],
+      "type": "object"
+    },
+    "dialect": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "caveat": {
+          "type": "string"
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "markers": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "reliable": {
+          "const": false
+        }
+      },
+      "required": [
+        "checked",
+        "markers",
+        "candidates",
+        "reliable",
+        "caveat"
+      ],
+      "type": "object"
+    },
+    "entities": {
+      "additionalProperties": false,
+      "properties": {
+        "counts": {
+          "additionalProperties": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "pii": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "counts",
+        "pii"
+      ],
+      "type": "object"
+    },
+    "findings": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "flags": {
+      "additionalProperties": false,
+      "properties": {
+        "all_caps": {
+          "type": "boolean"
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "repeated_chars": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "repeated_runs": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "whitespace_only": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "empty",
+        "whitespace_only",
+        "repeated_runs",
+        "repeated_chars",
+        "all_caps"
+      ],
+      "type": "object"
+    },
+    "guidance": {
+      "additionalProperties": false,
+      "properties": {
+        "caveats": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "caveats",
+        "next_steps"
+      ],
+      "type": "object"
+    },
+    "language": {
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "type": "string"
+        },
+        "confidence": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "language": {
+          "enum": [
+            "ar",
+            "en",
+            "mixed",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "language",
+        "confidence",
+        "basis"
+      ],
+      "type": "object"
+    },
+    "lines": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "mean_word_chars": {
+      "type": "number"
+    },
+    "schema": {
+      "const": "aitextkit.text_profile"
+    },
+    "schema_version": {
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "type": "string"
+    },
+    "tokens": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "words": {
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "counts",
+    "lines",
+    "tokens",
+    "words",
+    "mean_word_chars",
+    "language",
+    "dialect",
+    "flags",
+    "controls",
+    "entities",
+    "findings"
+  ],
+  "type": "object"
+}
