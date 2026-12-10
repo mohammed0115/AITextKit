@@ -115,3 +115,13 @@ def test_sudanese_glossary_sentence_is_a_sudanese_candidate() -> None:
 def test_msa_homographs_from_the_glossary_do_not_mark_dialect() -> None:
     profile = profile_text("كان البرد شديدا فسمح المدير للطلاب بالبقاء ساكتين في الفصل")
     assert profile.dialect.candidates == ()
+
+
+def test_dialect_marker_found_behind_the_article() -> None:
+    profile = profile_text("الزول مشى البيت الصباح")
+    assert "زول" in profile.dialect.markers["sudanese"]
+
+
+def test_article_is_not_stripped_below_three_letters() -> None:
+    profile = profile_text("الدا في الكتاب")
+    assert profile.dialect.markers["sudanese"] == ()

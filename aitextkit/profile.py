@@ -240,17 +240,30 @@ class DialectHint:
         }
 
 
+_ARTICLES = ("وال", "فال", "بال", "كال", "لل", "ال")
+
+
+def _marker_keys(key: str) -> list[str]:
+    """The word and its forms without a leading conjunction and/or article."""
+    options = [key]
+    if len(key) > 3 and key[0] in "وف":
+        options.append(key[1:])
+    for base in list(options):
+        for art in _ARTICLES:
+            if base.startswith(art) and len(base) - len(art) >= 3:
+                options.append(base[len(art) :])
+                break
+    return list(dict.fromkeys(options))
+
+
 def dialect_hint(word_list: list[str], checked: bool = True) -> DialectHint:
-    """Marker words per variety among ``word_list`` (a leading و or ف is also tried off
-    words longer than 3 letters)."""
+    """Marker words per variety among ``word_list``. Besides the word itself, forms
+    without a leading و or ف and without a leading article (ال, بال, وال, فال, كال, لل)
+    are tried, as long as at least 3 letters remain."""
     found: dict[str, set[str]] = {d: set() for d in DIALECTS}
     if checked:
         for w in word_list:
-            key = match_key(w)
-            options = [key]
-            if len(key) > 3 and key[0] in "وف":
-                options.append(key[1:])
-            for k in options:
+            for k in _marker_keys(match_key(w)):
                 for d in DIALECT_MARKERS.get(k, ()):
                     found[d].add(k)
     markers = {d: tuple(sorted(found[d])) for d in DIALECTS}
