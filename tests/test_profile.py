@@ -104,3 +104,14 @@ def test_controls_and_pii_counted_never_shown() -> None:
 def test_findings_have_wording() -> None:
     for code in ("text.empty", "text.controls", "text.pii", "text.mixed_script"):
         assert code in WORDING
+
+
+def test_sudanese_glossary_sentence_is_a_sudanese_candidate() -> None:
+    profile = profile_text("هوي يا زول كيفنك، الشافع دوبني جا من الحوش زاتو")
+    assert profile.dialect.candidates == ("sudanese",)
+    assert profile.dialect.to_dict()["reliable"] is False
+
+
+def test_msa_homographs_from_the_glossary_do_not_mark_dialect() -> None:
+    profile = profile_text("كان البرد شديدا فسمح المدير للطلاب بالبقاء ساكتين في الفصل")
+    assert profile.dialect.candidates == ()
