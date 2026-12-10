@@ -125,6 +125,7 @@ def test_wording_shapes() -> None:
             assert w.text is None
     assert guidance.codes_of_kind("summary") == (
         "dataset.summary",
+        "names.summary",
         "normalize.summary",
         "qa.summary",
         "records.summary",

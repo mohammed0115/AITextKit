@@ -17,7 +17,9 @@ Patterns (heuristics, see docs/limitations.md):
 * ``emoji``: code points in the main emoji blocks (pictographs, symbols, dingbats).
 
 Matching runs on a copy of the text in which Arabic-Indic and Persian digits are replaced
-one-for-one by ASCII digits, so offsets are offsets in the original text.
+one-for-one by ASCII digits, so offsets are offsets in the original text. The digit map and
+the phone separators are those of ``aitextkit.phones``: a phone found here can be checked
+against the per-country mobile rules with ``normalize_phone``.
 """
 
 from __future__ import annotations
@@ -28,6 +30,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .errors import InvalidParameterError
+from .phones import DIGIT_MAP, PHONE_SEPARATORS
 
 __all__ = [
     "DEFAULT_MASK_KINDS",
@@ -46,12 +49,12 @@ PII_KINDS: tuple[str, ...] = ("email", "phone")
 #: Kinds ``mask_entities`` replaces by default.
 DEFAULT_MASK_KINDS: tuple[str, ...] = ("email", "phone", "url", "mention")
 
-_DIGIT_MAP = str.maketrans(
-    {chr(0x0660 + i): str(i) for i in range(10)} | {chr(0x06F0 + i): str(i) for i in range(10)}
-)
+# One digit map and one separator set with aitextkit.phones (T-027): a candidate found here
+# is what normalize_phone validates.
+_DIGIT_MAP = DIGIT_MAP
 _URL = re.compile(r"(?:https?://|www\.)[^\s<>\"']+", re.IGNORECASE)
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}")
-_PHONE = re.compile(r"(?<![\w+])\+?\(?\d[\d \-.()]{6,22}\d(?![\w])")
+_PHONE = re.compile(r"(?<![\w+])\+?\(?\d[\d" + re.escape(PHONE_SEPARATORS) + r"]{6,22}\d(?![\w])")
 _MENTION = re.compile(r"(?<![\w@.])@[A-Za-z0-9_]{2,}")
 _HASHTAG = re.compile(r"(?<![\w#])#\w+")
 _EMOJI = re.compile("[\U0001f000-\U0001faff\U00002600-\U000027bf\U0001fc00-\U0001fcff⭐⭕⌚⌛]")

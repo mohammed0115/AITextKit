@@ -8,6 +8,9 @@ Modules:
 * ``aitextkit.entities``: URLs, e-mail addresses, phone numbers, mentions, hashtags,
   emoji: counts and masking (values never reported);
 * ``aitextkit.tokenize``: a small Arabic-aware tokenizer;
+* ``aitextkit.names``: Arabic person-name normalisation, similarity and duplicate
+  candidates (ids and scores, for a person to review);
+* ``aitextkit.phones``: mobile phone validation and E.164 normalisation per country;
 * ``aitextkit.profile``: one text's lengths, script mix, language and dialect hints;
 * ``aitextkit.dataset``: index -> QA -> records with column roles;
 * ``aitextkit.guidance``: the plain-language block of every result and its wording table;
@@ -44,7 +47,17 @@ from .errors import (
 from .glossary import GlossaryEntry, GlossaryHit, explain_words, sudanese_glossary
 from .guidance import Guidance
 from .loader import LoadedText, LoadLimits, TextTable, decode_bytes, load_table, load_text
+from .names import (
+    NAME_RULES_VERSION,
+    NameDuplicates,
+    find_name_duplicates,
+    name_key,
+    name_parts,
+    name_similarity,
+    normalize_name,
+)
 from .normalize import MATCHING, NormalizedText, NormalizeOptions, normalize_text
+from .phones import PHONE_RULES, PhoneResult, normalize_phone
 from .profile import TextProfile, profile_text
 from .tokenize import tokenize, words
 
@@ -52,6 +65,8 @@ __all__ = [
     "ENTITY_KINDS",
     "ERROR_CODES",
     "MATCHING",
+    "NAME_RULES_VERSION",
+    "PHONE_RULES",
     "PII_KINDS",
     "AITextKitError",
     "ApprovalRequiredError",
@@ -65,8 +80,10 @@ __all__ = [
     "LoadedText",
     "MalformedInputError",
     "MaskedText",
+    "NameDuplicates",
     "NormalizeOptions",
     "NormalizedText",
+    "PhoneResult",
     "ResourceLimitError",
     "TextLoadError",
     "TextProfile",
@@ -79,10 +96,16 @@ __all__ = [
     "decode_bytes",
     "detect_entities",
     "explain_words",
+    "find_name_duplicates",
     "index_texts",
     "load_table",
     "load_text",
     "mask_entities",
+    "name_key",
+    "name_parts",
+    "name_similarity",
+    "normalize_name",
+    "normalize_phone",
     "normalize_text",
     "profile_text",
     "read_records",

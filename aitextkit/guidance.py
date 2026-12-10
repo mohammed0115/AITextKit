@@ -239,6 +239,69 @@ WORDING: dict[str, Wording] = {
         "{chars} character(s), {words} word(s); language hint {language} ({confidence} "
         "confidence); Arabic-script letters {arabic:.0%}, Latin {latin:.0%}.",
     ),
+    # ---- phone numbers (PhoneResult.reason) ---------------------------------------------
+    "phone.ok": _f(
+        "a valid mobile number of a country in the phone rule table",
+        "Valid mobile number.",
+    ),
+    "phone.empty": _f(
+        "no digits were given",
+        "No phone number was given.",
+        "Ask for the number, or leave the field empty on purpose.",
+    ),
+    "phone.too_long": _f(
+        "the input is far longer than any phone number",
+        "This is too long to be one phone number.",
+        "Put one phone number per field.",
+    ),
+    "phone.bad_characters": _f(
+        "the input holds letters or symbols that are not part of a phone number",
+        "The phone number holds letters or symbols (only digits, spaces, dashes, dots, "
+        "brackets and a leading + are expected).",
+        "Re-type the number with digits only; put a second number in its own field.",
+    ),
+    "phone.unsupported_country": _f(
+        "no rule exists for the country asked for national numbers",
+        "There is no phone rule for this country; numbers can be checked for Sudan (SD), "
+        "Saudi Arabia (SA) and Egypt (EG).",
+        "Write the number in international form (+ and the country code), or check it by hand.",
+    ),
+    "phone.unknown_country_code": _f(
+        "the international number starts with a country code that has no rule",
+        "The country code of this international number has no rule (Sudan +249, Saudi "
+        "Arabia +966 and Egypt +20 are checked).",
+        "Check the number by hand.",
+    ),
+    "phone.wrong_length": _f(
+        "the number has too many or too few digits for its country",
+        "The phone number has too many or too few digits for its country.",
+        "Check for a missing or extra digit and re-type the number.",
+    ),
+    "phone.not_mobile": _f(
+        "the number does not start with a mobile prefix of its country",
+        "The number does not start with a mobile prefix of its country (a landline, a "
+        "typing mistake or an unassigned range).",
+        "Check the first digits; ask for a mobile number if one is needed.",
+    ),
+    # ---- names (NameDuplicates) -----------------------------------------------------------
+    "names.review_required": _c(
+        "the fixed caveat of every name duplicate result",
+        "Name matching is a heuristic: different people can have the same or nearly the "
+        "same names (brothers, cousins, children named after one grandfather), and one "
+        "person can be written in ways it does not join.",
+        "A person reviews every group (with other fields such as birth date and guardian) "
+        "before any record is merged or deleted; never merge automatically on the score.",
+    ),
+    "names.skipped": _c(
+        "records without a usable name were not compared",
+        "{count} record(s) have no usable name (empty, or too long) and were not compared.",
+        "Fill in the missing names, then run the check again.",
+    ),
+    "names.summary": _s(
+        "one line about a name duplicate check",
+        "{records} record(s), {pairs} name pair(s) compared; {groups} candidate group(s) "
+        "holding {grouped} record(s) at score {threshold} or more.",
+    ),
     # ---- dataset index (TextIndex) ------------------------------------------------------
     "dataset.empty": _c(
         "no usable text was found",

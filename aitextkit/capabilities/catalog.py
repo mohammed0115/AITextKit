@@ -41,7 +41,15 @@ from ..entities import ENTITY_KINDS, detect_entities, mask_entities
 from ..errors import ERROR_CODES
 from ..glossary import explain_words
 from ..loader import LoadLimits, load_table, load_text
+from ..names import (
+    find_name_duplicates,
+    name_key,
+    name_parts,
+    name_similarity,
+    normalize_name,
+)
 from ..normalize import normalize_text
+from ..phones import PHONE_RULES, normalize_phone
 from ..profile import PROFILE_SCHEMA_ID, PROFILE_SCHEMA_VERSION, profile_text
 from ..tokenize import tokenize
 from .introspect import (
@@ -79,6 +87,15 @@ _WRITES = "writes files"
 _NO_VALUES = "E-mail addresses and phone numbers are counted, never returned; results hold no text."
 _NO_PATHS = "Results hold file names or paths relative to the source only."
 _STRING_ONLY = "Works on the string given; nothing is read or kept."
+_NAME_FORM = (
+    "Returns the comparison form of the name given (a person's name is personal data): "
+    "use it to compare, never to show or store in place of the original."
+)
+_NAME_REVIEW = (
+    "different people can have the same or nearly the same names (brothers, cousins): a "
+    "score is a reason for a person to look, never a reason to merge records"
+)
+_SAMPLE_NAME = "محمد أحمد عبد الله"
 _LOAD_ERRORS = (
     "load.failed",
     "load.unsupported_format",
@@ -209,6 +226,83 @@ def _declarations() -> list[_Decl]:
             errors=("input.invalid_parameter",),
             privacy=(_STRING_ONLY, "Returns the text with the chosen kinds replaced."),
             example={"text": _SAMPLE, "kinds": ["email", "phone"]},
+        ),
+        _Decl(
+            "text.names.normalize",
+            normalize_name,
+            "str",
+            errors=("input.invalid_parameter",),
+            privacy=(_STRING_ONLY, _NAME_FORM),
+            preconditions=(
+                "Arabic person names only; letter forms, diacritics and compounds are unified "
+                "for comparison (rules versioned by NAME_RULES_VERSION), never transliterated",
+            ),
+            example={"text": _SAMPLE_NAME},
+        ),
+        _Decl(
+            "text.names.parts",
+            name_parts,
+            "tuple[str, ...]",
+            errors=("input.invalid_parameter",),
+            privacy=(_STRING_ONLY, _NAME_FORM),
+            example={"text": _SAMPLE_NAME},
+        ),
+        _Decl(
+            "text.names.key",
+            name_key,
+            "str",
+            errors=("input.invalid_parameter",),
+            privacy=(_STRING_ONLY, _NAME_FORM),
+            preconditions=("a blocking key for grouping records before comparing them",),
+            example={"text": _SAMPLE_NAME, "parts": 2},
+        ),
+        _Decl(
+            "text.names.similarity",
+            name_similarity,
+            "float",
+            errors=("input.invalid_parameter",),
+            privacy=(_STRING_ONLY, "Returns a score only, never the names."),
+            preconditions=(_NAME_REVIEW,),
+            example={"a": _SAMPLE_NAME, "b": "محمد احمد عبدالله"},
+        ),
+        _Decl(
+            "text.names.duplicates",
+            find_name_duplicates,
+            "NameDuplicates",
+            output_pointer="names duplicate groups (ids, scores, part verdicts)",
+            codes=("names.*",),
+            errors=("input.invalid_parameter", "limit.exceeded"),
+            privacy=(
+                "Works on the records given; nothing is read or kept.",
+                "Results carry record ids, scores and part verdicts; names only when the "
+                "caller sets include_names.",
+            ),
+            preconditions=(_NAME_REVIEW, "records are objects with an id field and name fields"),
+            example={
+                "records": [
+                    {"id": "r1", "name": _SAMPLE_NAME, "class": "3"},
+                    {"id": "r2", "name": "محمد احمد عبدالله", "class": "3"},
+                ],
+                "block_by": ["class"],
+            },
+        ),
+        _Decl(
+            "text.phone.normalize",
+            normalize_phone,
+            "PhoneResult",
+            enums={"country": tuple(PHONE_RULES)},
+            codes=("phone.*",),
+            errors=("input.invalid_parameter",),
+            privacy=(
+                _STRING_ONLY,
+                "Returns the number given in E.164 and national form (personal data): use it "
+                "to store or check the caller's own field, never to report numbers.",
+            ),
+            preconditions=(
+                "mobile numbers of Sudan, Saudi Arabia and Egypt only (PHONE_RULES); no network "
+                "lookup: a valid number is well-formed, not proven to be in service",
+            ),
+            example={"text": "٠٩١٢ ٣٤٥ ٦٧٨", "country": "SD"},
         ),
         _Decl(
             "text.tokenize",

@@ -133,6 +133,8 @@ def type_schema(tp: Any) -> dict[str, Any] | None:
         return {"enum": [m.value for m in tp]}
     if isinstance(tp, type) and dataclasses.is_dataclass(tp):
         return _dataclass_schema(tp)
+    if tp is dict or origin in (dict, Mapping):
+        return {"type": "object"}
     if origin in _ARRAYS:
         args = [a for a in typing.get_args(tp) if a is not Ellipsis]
         if origin is tuple and len(args) > 1 and len(set(args)) == 1:
